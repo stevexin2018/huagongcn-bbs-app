@@ -1,9 +1,10 @@
+import 'forum_site.dart';
 import 'package:dio/dio.dart';
 import '../models/discussion.dart';
 import '../models/tag.dart';
 
 class ApiService {
-  static const String baseUrl = 'https://bbs.huagongcn.top/api/';
+  static const String baseUrl = ForumSite.api;
 
   final Dio _dio = Dio(
     BaseOptions(

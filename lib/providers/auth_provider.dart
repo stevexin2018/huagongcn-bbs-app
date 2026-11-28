@@ -1,3 +1,4 @@
+import '../api/forum_site.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../api/api_service.dart';
@@ -28,11 +29,15 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> restoreSession() async {
     final prefs = await SharedPreferences.getInstance();
-    _token = prefs.getString('flarum_token');
-    _userId = prefs.getString('flarum_user_id');
-    _username = prefs.getString('flarum_username');
-    _displayName = prefs.getString('flarum_display_name');
-    _isAdministrator = prefs.getBool('flarum_is_administrator') ?? false;
+    // Old credentials belong to a different origin; do not forward them.
+    for (final key in ['flarum_token','flarum_user_id','flarum_username','flarum_display_name','flarum_is_administrator']) {
+      if (prefs.containsKey(key)) await prefs.remove(key);
+    }
+    _token = prefs.getString(ForumSite.preference('flarum_token'));
+    _userId = prefs.getString(ForumSite.preference('flarum_user_id'));
+    _username = prefs.getString(ForumSite.preference('flarum_username'));
+    _displayName = prefs.getString(ForumSite.preference('flarum_display_name'));
+    _isAdministrator = prefs.getBool(ForumSite.preference('flarum_is_administrator')) ?? false;
 
     if (isLoggedIn) {
       try {
@@ -110,11 +115,11 @@ class AuthProvider extends ChangeNotifier {
     _isAdministrator = false;
     _errorMessage = null;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('flarum_token');
-    await prefs.remove('flarum_user_id');
-    await prefs.remove('flarum_username');
-    await prefs.remove('flarum_display_name');
-    await prefs.remove('flarum_is_administrator');
+    await prefs.remove(ForumSite.preference('flarum_token'));
+    await prefs.remove(ForumSite.preference('flarum_user_id'));
+    await prefs.remove(ForumSite.preference('flarum_username'));
+    await prefs.remove(ForumSite.preference('flarum_display_name'));
+    await prefs.remove(ForumSite.preference('flarum_is_administrator'));
     notifyListeners();
   }
 
@@ -131,10 +136,10 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> _saveSession() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('flarum_token', _token!);
-    await prefs.setString('flarum_user_id', _userId!);
-    if (_username != null) await prefs.setString('flarum_username', _username!);
-    if (_displayName != null) await prefs.setString('flarum_display_name', _displayName!);
-    await prefs.setBool('flarum_is_administrator', _isAdministrator);
+    await prefs.setString(ForumSite.preference('flarum_token'), _token!);
+    await prefs.setString(ForumSite.preference('flarum_user_id'), _userId!);
+    if (_username != null) await prefs.setString(ForumSite.preference('flarum_username'), _username!);
+    if (_displayName != null) await prefs.setString(ForumSite.preference('flarum_display_name'), _displayName!);
+    await prefs.setBool(ForumSite.preference('flarum_is_administrator'), _isAdministrator);
   }
 }
