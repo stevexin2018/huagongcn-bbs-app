@@ -4,11 +4,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Flutter](https://img.shields.io/badge/Flutter-3.19.6-02569B?logo=flutter)](https://flutter.dev)
 
-面向化工装备、压力容器工程实战与 ASME BPVC 规范研读社区（[https://bbs.huagongcn.top](https://bbs.huagongcn.top)）的现代全平台原生客户端。
+**v0.3.0 本地新版**使用新论坛域名；Android 新版使用独立包名 com.huagongjxcn.bbs，可与旧版并存；首次升级请重新登录。讨论列表支持分页追加、重试和按帖子 ID 去重。下方既有 GitHub 下载链接指向历史版本，不包含本次迁移。
+
+面向化工装备、压力容器工程实战与 ASME BPVC 规范研读社区（[https://bbs.huagongjxcn.com](https://bbs.huagongjxcn.com)）的现代全平台原生客户端。
 
 ---
 
-## 📱 支持平台与最新构建下载 (v0.2.1-beta)
+## 📱 支持平台与历史构建下载 (v0.2.1-beta)
 
 所有客户端均由 GitHub Actions 在云端环境自动原生编译构建，支持全平台原生运行与三栏响应式自适应布局：
 
@@ -24,7 +26,7 @@
 ## 🌟 核心特性与技术栈
 
 1. **社区官方 API 实时驱动**：
-   - 直连官方论坛后端（`https://bbs.huagongcn.top/api`）；
+   - 直连官方论坛后端（`https://bbs.huagongjxcn.com/api`）；
    - 支持主题列表分页拉取、版块分类过滤、主题楼层互动及用户认证。
 2. **工科专业级排版支持**：
    - 深度集成 **Markdown 渲染引擎**；
@@ -46,6 +48,8 @@ flutter pub get
 flutter run
 
 # 全平台编译
+flutter create --project-name=huagongcn_bbs_app --platforms=android .
+python scripts/configure_android.py
 flutter build apk --release
 flutter build windows --release
 flutter build macos --release
@@ -57,3 +61,5 @@ flutter build linux --release
 ## 📄 开源协议
 本项目基于 **MIT License** 开源。
 欢迎广大会工机械、化工装备设计与压力容器工程技术同仁参与共建！
+
+Android 分发前按 `scripts/android-signing-sha256.txt` 核对签名。请在自己的安全备份中保管签名密钥，勿放入仓库；不同证书的构建不能作为同包名升级发布。

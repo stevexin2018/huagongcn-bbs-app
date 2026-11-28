@@ -1,3 +1,4 @@
+import '../api/forum_site.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/forum_provider.dart';
@@ -135,7 +136,7 @@ class _HomePageState extends State<HomePage> {
                     style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   Text(
-                    'bbs.huagongcn.top',
+                    ForumSite.host,
                     style: TextStyle(color: Colors.white70, fontSize: 13),
                   ),
                 ],
@@ -255,9 +256,16 @@ class _HomePageState extends State<HomePage> {
           onRefresh: () => provider.fetchDiscussions(refresh: true),
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            itemCount: provider.discussions.length,
+            itemCount: provider.discussions.length + (provider.hasMore || provider.errorMessage != null ? 1 : 0),
             separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
+              if (index == provider.discussions.length) {
+                return Center(child: Column(children: [
+                  if (provider.errorMessage != null) Text(provider.errorMessage!),
+                  TextButton(onPressed: provider.isLoading ? null : () => provider.retryOrLoadMore(),
+                    child: Text(provider.isLoading ? '正在加载…' : provider.errorMessage != null ? '重试' : '加载更多')),
+                ]));
+              }
               final item = provider.discussions[index];
               return _buildDiscussionCard(context, item);
             },
